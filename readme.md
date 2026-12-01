@@ -2,7 +2,7 @@
 **Contributors:** capuderg, cyman, Prelc, proteusthemes  
 **Tags:** email, newsletter, widget, mailchimp, wordpress, form, plugin, subscribe, landing page  
 **Requires at least:** 4.6  
-**Tested up to:** 5.4.1  
+**Tested up to:** 7.2  
 **Stable tag:** 1.0.6  
 **License:** GPLv3 or later  
 
