@@ -3,7 +3,7 @@
 **Tags:** mailchimp, newsletter, subscribe, widget, email  
 **Requires at least:** 4.6  
 **Tested up to:** 7.2  
-**Stable tag:** 1.0.6  
+**Stable tag:** 1.0.7  
 **License:** GPLv3 or later  
 
 Capture your visitor's email address and subscribe them to your newsletter campaign with this simple Mailchimp widget plugin!
@@ -71,6 +71,12 @@ add_filter( 'pt-mcw/form_texts', 'pt_mcw_form_texts' );
 
 
 ## Changelog ##
+
+### 1.0.7 ###
+
+* Renamed the plugin to ProteusThemes Mailchimp Widget, to follow the WordPress.org trademark rules. The widget and its settings stay the same
+* Security hardening
+* Tested with WP 7.2
 
 ### 1.0.6 ###
 
