@@ -7,7 +7,7 @@ test('converts the plugin readme while preserving metadata, prose, and PHP examp
   const source = await readFile(new URL('../readme.txt', import.meta.url), 'utf8');
   const markdown = readmeToMarkdown(source);
 
-  assert.ok(markdown.startsWith('# Mailchimp Widget by ProteusThemes #\n'));
+  assert.ok(markdown.startsWith('# ProteusThemes Mailchimp Widget #\n'));
   for (const field of source.split('\n').slice(1, 7)) {
     const separator = field.indexOf(':');
     assert.ok(markdown.includes(`**${field.slice(0, separator)}:**${field.slice(separator + 1)}  \n`));

@@ -1,4 +1,4 @@
-=== Mailchimp Widget by ProteusThemes ===
+=== ProteusThemes Mailchimp Widget ===
 Contributors: capuderg, cyman, Prelc, proteusthemes
 Tags: mailchimp, newsletter, subscribe, widget, email
 Requires at least: 4.6
@@ -25,14 +25,14 @@ Please refer to the official [GitHub repository](https://github.com/proteustheme
 **From your WordPress dashboard**
 
 1. Visit 'Plugins > Add New',
-2. Search for 'Mailchimp widget by ProteusThemes' and install the plugin,
-3. Activate 'Mailchimp widget by ProteusThemes' from your Plugins page.
+2. Search for 'ProteusThemes Mailchimp Widget' and install the plugin,
+3. Activate 'ProteusThemes Mailchimp Widget' from your Plugins page.
 
 **From WordPress.org**
 
-1. Download 'Mailchimp widget by ProteusThemes'.
+1. Download 'ProteusThemes Mailchimp Widget'.
 2. Upload the 'proteusthemes-mailchimp-widget' directory to your '/wp-content/plugins/' directory, using your favorite method (ftp, sftp, scp, etc...)
-3. Activate 'Mailchimp widget by ProteusThemes' from your Plugins page.
+3. Activate 'ProteusThemes Mailchimp Widget' from your Plugins page.
 
 **Once the plugin is activated you will find the widget (Mailchimp by ProteusThemes) in Appearance -> Widgets or in your page builder, if it supports widgets**
 
