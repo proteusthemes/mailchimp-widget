@@ -8,6 +8,8 @@
  * @package pt-mcw
  */
 
+defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
+
 if ( ! class_exists( 'PT_Mailchimp_Subscribe' ) ) {
 	class PT_Mailchimp_Subscribe extends WP_Widget {
 
@@ -45,11 +47,11 @@ if ( ! class_exists( 'PT_Mailchimp_Subscribe' ) ) {
 
 			if ( empty( $account_id ) || empty( $selected_list ) || ! preg_match( '/us\d{1,2}$/', $api_key ) ) {
 				if ( current_user_can( 'edit_theme_options' ) ) {
-					echo $args['before_widget'];
+					echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme-supplied sidebar markup, output as is like core widgets.
 					?>
 					<p><?php esc_html_e( 'The Mailchimp account is not connected yet, so this subscribe form is hidden from visitors.', 'proteusthemes-mailchimp-widget' ); ?></p>
 					<?php
-					echo $args['after_widget'];
+					echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme-supplied sidebar markup, output as is like core widgets.
 				}
 
 				return;
@@ -73,7 +75,7 @@ if ( ! class_exists( 'PT_Mailchimp_Subscribe' ) ) {
 				'submit' => esc_html__( 'Subscribe!', 'proteusthemes-mailchimp-widget' ),
 			) );
 
-			echo $args['before_widget'];
+			echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme-supplied sidebar markup, output as is like core widgets.
 			?>
 			<form <?php echo ! empty( $form_action ) ? 'action="' . esc_url( $form_action ) . '"' : ''; ?> method="post" name="mc-embedded-subscribe-form" class="mailchimp-subscribe  validate" target="_blank" novalidate>
 				<input type="email" value="" name="EMAIL" class="email  form-control  mailchimp-subscribe__email-input" placeholder="<?php echo esc_html( $form_texts['email'] ); ?>" required>
@@ -82,7 +84,7 @@ if ( ! class_exists( 'PT_Mailchimp_Subscribe' ) ) {
 				<input type="submit" value="<?php echo esc_html( $form_texts['submit'] ); ?>" name="subscribe" class="button  btn  btn-primary mailchimp-subscribe__submit">
 			</form>
 			<?php
-			echo $args['after_widget'];
+			echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme-supplied sidebar markup, output as is like core widgets.
 		}
 
 		/**
@@ -129,18 +131,24 @@ if ( ! class_exists( 'PT_Mailchimp_Subscribe' ) ) {
 			</p>
 
 			<ol>
-				<li><?php printf( esc_html__( '%1$sVisit this URL and login with your mailchimp account%2$s,', 'proteusthemes-mailchimp-widget' ), '<a href="https://admin.mailchimp.com/account/api" target="_blank">', '</a>' ); ?></li>
-				<li><?php printf( esc_html__( '%1$sCreate an API key%2$s and paste it in the input field below,', 'proteusthemes-mailchimp-widget' ), '<a href="http://kb.mailchimp.com/integrations/api-integrations/about-api-keys#Find-or-Generate-Your-API-Key" target="_blank">', '</a>' ); ?></li>
+				<li><?php
+					/* translators: 1: opening link tag, 2: closing link tag */
+					printf( esc_html__( '%1$sVisit this URL and login with your mailchimp account%2$s,', 'proteusthemes-mailchimp-widget' ), '<a href="https://admin.mailchimp.com/account/api" target="_blank">', '</a>' );
+				?></li>
+				<li><?php
+					/* translators: 1: opening link tag, 2: closing link tag */
+					printf( esc_html__( '%1$sCreate an API key%2$s and paste it in the input field below,', 'proteusthemes-mailchimp-widget' ), '<a href="http://kb.mailchimp.com/integrations/api-integrations/about-api-keys#Find-or-Generate-Your-API-Key" target="_blank">', '</a>' );
+				?></li>
 				<li><?php esc_html_e( 'Click on the Connect button, so that your existing Mailchimp lists can be retrieved,', 'proteusthemes-mailchimp-widget' ); ?></li>
 				<li><?php esc_html_e( 'Select which list you want your visitors to subscribe to, from the dropdown menu below.', 'proteusthemes-mailchimp-widget' ); ?></li>
 			</ol>
 
 			<p>
-				<label for="<?php echo $this->get_field_id( 'api_key' ); ?>"><?php esc_html_e( 'Mailchimp API key:', 'proteusthemes-mailchimp-widget' ); ?>
+				<label for="<?php echo esc_attr( $this->get_field_id( 'api_key' ) ); ?>"><?php esc_html_e( 'Mailchimp API key:', 'proteusthemes-mailchimp-widget' ); ?>
 				</label>
-				<input class="js-mailchimp-api-key" id="<?php echo $this->get_field_id( 'api_key' ); ?>" name="<?php echo $this->get_field_name( 'api_key' ); ?>" type="text" value="<?php echo esc_html( $api_key ); ?>" />
+				<input class="js-mailchimp-api-key" id="<?php echo esc_attr( $this->get_field_id( 'api_key' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'api_key' ) ); ?>" type="text" value="<?php echo esc_html( $api_key ); ?>" />
 				<input class="js-connect-mailchimp-api-key  button" type="button" value="<?php esc_html_e( 'Connect', 'proteusthemes-mailchimp-widget' ); ?>">
-				<input class="js-mailchimp-account-id" id="<?php echo $this->get_field_id( 'account_id' ); ?>" name="<?php echo $this->get_field_name( 'account_id' ); ?>" type="hidden" value="<?php echo esc_attr( $account_id ); ?>">
+				<input class="js-mailchimp-account-id" id="<?php echo esc_attr( $this->get_field_id( 'account_id' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'account_id' ) ); ?>" type="hidden" value="<?php echo esc_attr( $account_id ); ?>">
 			</p>
 
 			<p class="js-mailchimp-loader" style="display: none;">
@@ -150,9 +158,9 @@ if ( ! class_exists( 'PT_Mailchimp_Subscribe' ) ) {
 			<div class="js-mailchimp-notice"></div>
 
 			<p class="js-mailchimp-list-container" style="display: none;">
-				<label for="<?php echo $this->get_field_id( 'list' ); ?>"><?php esc_html_e( 'Mailchimp list:', 'proteusthemes-mailchimp-widget' ); ?></label> <br>
-				<select id="<?php echo $this->get_field_id( 'list' ); ?>" name="<?php echo $this->get_field_name( 'list' ); ?>"></select>
-				<input class="js-mailchimp-selected-list" id="<?php echo $this->get_field_id( 'selected_list' ); ?>" name="<?php echo $this->get_field_name( 'selected_list' ); ?>" type="hidden" value="<?php echo esc_attr( $selected_list ); ?>">
+				<label for="<?php echo esc_attr( $this->get_field_id( 'list' ) ); ?>"><?php esc_html_e( 'Mailchimp list:', 'proteusthemes-mailchimp-widget' ); ?></label> <br>
+				<select id="<?php echo esc_attr( $this->get_field_id( 'list' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'list' ) ); ?>"></select>
+				<input class="js-mailchimp-selected-list" id="<?php echo esc_attr( $this->get_field_id( 'selected_list' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'selected_list' ) ); ?>" type="hidden" value="<?php echo esc_attr( $selected_list ); ?>">
 			</p>
 
 			<?php if ( ! empty( $api_key ) ) : ?>
@@ -222,6 +230,7 @@ if ( ! class_exists( 'PT_Mailchimp_Subscribe' ) ) {
 				// The request was not successful.
 				if ( 200 !== $response_code ) {
 					$response['message'] = sprintf(
+						/* translators: 1: Mailchimp error title, 2: Mailchimp error status code */
 						esc_html__( 'Error: %1$s (error code: %2$s)', 'proteusthemes-mailchimp-widget' ),
 						isset( $response_body['title'] ) ? $response_body['title'] : '',
 						isset( $response_body['status'] ) ? $response_body['status'] : ''
