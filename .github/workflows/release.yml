@@ -22,7 +22,8 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.6'
-          tools: wp-cli
+          # WP-CLI 3 rewrites PO-Revision-Date on every build, which fails the repeat-build test.
+          tools: wp-cli:2.12.0
 
       - name: Install Subversion
         run: |
