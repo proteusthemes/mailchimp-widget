@@ -1,6 +1,6 @@
 === Mailchimp Widget by ProteusThemes ===
 Contributors: capuderg, cyman, Prelc, proteusthemes
-Tags: email, newsletter, widget, mailchimp, wordpress, form, plugin, subscribe, landing page
+Tags: mailchimp, newsletter, subscribe, widget, email
 Requires at least: 4.6
 Tested up to: 7.2
 Stable tag: 1.0.6
