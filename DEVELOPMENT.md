@@ -19,4 +19,19 @@ This follows the themes' direct-script and WP-CLI approach. Asset compilation is
 
 The tracked POT is retained because this repository has no CI generation step and the existing release checks require it. Source extraction is limited to root PHP files and `inc/` so generated packages and test fixtures cannot add duplicate or unrelated messages. WP-CLI's `*.php` include also matches nested paths, so the extraction script explicitly excludes every root directory except `inc/`.
 
-The SVN deployment script publishes a release. Run it only as an explicitly authorized release action after building and testing, not as part of local verification.
+## Release
+
+Pushing a `v` tag publishes the plugin to wordpress.org. The release workflow (`.github/workflows/release.yml`) runs `npm run build`, `npm test` and `npm run lint`, checks that the tag matches the plugin version, and runs `bin/deploy-plugin.sh`, which commits the package to the plugin's SVN repository as `trunk` and `tags/<version>`. Don't run the deployment script by hand.
+
+1. In a pull request, set the new version in the `Version` header and `PT_MCW_VERSION` in `proteusthemes-mailchimp-widget.php` and in `Stable tag` in `readme.txt`, add a changelog entry to `readme.txt`, and run `npm run build` to regenerate `readme.md` and the POT. The workflow runs on pull requests too, up to the package checks, tests and lint.
+2. Test the package from `npm run build` on a WordPress site.
+3. After the merge, tag master and push the tag:
+
+   ```bash
+   git tag -a v1.2.3 -m "Release v1.2.3"
+   git push origin v1.2.3
+   ```
+
+4. Watch the workflow run, then confirm that the [plugin page](https://wordpress.org/plugins/proteusthemes-mailchimp-widget/) shows the new version. It can take a few minutes.
+
+The workflow signs in to SVN as `proteusthemes` with the `SVN_PASSWORD` repository secret. wordpress.org rejects the account password there; it needs the separate SVN password generated in the wordpress.org profile. To replace the secret, pipe the new password to `gh secret set SVN_PASSWORD`.
