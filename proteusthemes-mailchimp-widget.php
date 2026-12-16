@@ -1,7 +1,7 @@
 <?php
 
 /*
-Plugin Name: Mailchimp widget by ProteusThemes
+Plugin Name: ProteusThemes Mailchimp Widget
 Plugin URI: https://wordpress.org/plugins/proteusthemes-mailchimp-widget/
 Description: Mailchimp widget with API integration, that allows you to select which Mailchimp list you want your visitors to subscribe to.
 Version: 1.0.6
