@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  pull_request:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          # WP-CLI 3 rewrites PO-Revision-Date on every build, which fails the repeat-build test.
+          tools: wp-cli:2.12.0
+
+      - name: Install Subversion
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y subversion
+
+      - name: Install dependencies
+        run: bash bin/install-deps.sh
+
+      - name: Build and check the package
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check that the tag matches the plugin version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(grep '^Version' proteusthemes-mailchimp-widget.php | awk '{print $2}')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin version $version."
+            exit 1
+          fi
+
+      - name: Publish to wordpress.org
+        if: github.ref_type == 'tag'
+        env:
+          SVNUSERNAME: proteusthemes
+          SVNPASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: bin/deploy-plugin.sh
