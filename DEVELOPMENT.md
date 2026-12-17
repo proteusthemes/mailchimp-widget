@@ -1,6 +1,6 @@
 # Development
 
-Build tooling requires Node.js 22 or newer, npm, PHP, and WP-CLI 2.12 with the bundled i18n commands. WP-CLI 3 rewrites `PO-Revision-Date` in every PO file on each build, so the release workflow pins 2.12.0. Install WP-CLI using the [official instructions](https://make.wordpress.org/cli/handbook/guides/installing/). No WordPress installation or database is needed for these build commands. The plugin's runtime requirements are unchanged.
+Build tooling requires Node.js 26, npm, PHP, and WP-CLI 2.12 with the bundled i18n commands. WP-CLI 3 rewrites `PO-Revision-Date` in every PO file on each build, so the release workflow pins 2.12.0. Install WP-CLI using the [official instructions](https://make.wordpress.org/cli/handbook/guides/installing/). No WordPress installation or database is needed for these build commands. The plugin's runtime requirements are unchanged.
 
 Run `bash bin/install-deps.sh` to check WP-CLI and run `npm ci`. There are no npm dependencies or global npm packages to install.
 

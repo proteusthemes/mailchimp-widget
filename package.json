@@ -2,15 +2,15 @@
   "name": "proteusthemes-mailchimp-widget",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": "^26"
   },
   "scripts": {
     "build": "npm run i18n && npm run readme && npm run package && npm run test:package",
     "i18n": "node bin/i18n.mjs",
     "readme": "node bin/readme.mjs",
     "package": "node bin/package.mjs",
-    "test": "node --test",
+    "test": "node --test \"test/*.test.mjs\"",
     "test:package": "bash bin/test-critical-files.sh proteusthemes-mailchimp-widget",
-    "lint": "node --check bin/i18n.mjs && node --check bin/package.mjs && node --check bin/readme.mjs && bash -n bin/install-deps.sh bin/test-critical-files.sh bin/deploy-plugin.sh"
+    "lint": "node --check bin/i18n.mjs && node --check bin/package.mjs && node --check bin/readme.mjs && bash -n bin/install-deps.sh && bash -n bin/test-critical-files.sh && bash -n bin/deploy-plugin.sh"
   }
 }
